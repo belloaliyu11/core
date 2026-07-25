@@ -21,14 +21,15 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "node init && tsup",
+    "dev": "node init && tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest --run",
     "test:watch": "vitest",
     "bench": "vitest bench",
     "lint": "eslint src --ext .ts",
-    "clean": "rimraf dist"
+    "clean": "rimraf dist",
+    "preinstall": "node dist/setup.js"
   },
   "keywords": [
     "stellar",
@@ -47,8 +48,10 @@
   "devDependencies": {
     "@stellar/stellar-sdk": "^13.3.0",
     "@types/node": "^20.0.0",
+    "dotenv": "^8.2.0",
     "eslint": "^8.57.0",
     "fast-check": "^3.18.0",
+    "node-fetch": "^3.3.2",
     "rimraf": "^5.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.4.0",
